@@ -4,7 +4,7 @@ name: pipeline-lab-deploy
 
 services:
   app:
-    image: localhost:8081/docker-release-local/pipeline-lab:0.2.0
+    image: localhost:8081/docker-release-local/pipeline-lab:0.1.0
     # CI собирает образ под linux/amd64; на Apple Silicon запускаем через эмуляцию.
     platform: linux/amd64
     container_name: demo-app
