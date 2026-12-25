@@ -1,0 +1,13 @@
+# Деплой приложения: образ приезжает НЕ из GHCR напрямую,
+# а из release-репозитория Artifactory (после promotion staging → release).
+name: pipeline-lab-deploy
+
+services:
+  app:
+    image: localhost:8081/docker-release-local/pipeline-lab:0.1.0
+    # CI собирает образ под linux/amd64; на Apple Silicon запускаем через эмуляцию.
+    platform: linux/amd64
+    container_name: demo-app
+    ports:
+      - "8080:8000"
+    restart: unless-stopped
